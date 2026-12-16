@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090812;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  background: #151222;
+  border-bottom: 1px solid #302344;
+  text-align: center;
+}
+
+header h2 {
+  color: #bd91ff;
+  margin: 5px;
+}
+
+header p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 20px;
+}
+
+.welcome {
+  text-align: center;
+  margin-top: 90px;
+}
+
+.welcome h1 {
+  font-size: 32px;
+  color: #c49aff;
+}
+
+.welcome p {
+  color: #aaa;
+}
+
+#messages {
+  padding-bottom: 100px;
+}
+
+.message {
+  padding: 13px 16px;
+  margin: 12px 0;
+  border-radius: 15px;
+  max-width: 85%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.user {
+  background: #593b83;
+  margin-left: auto;
+}
+
+.bot {
+  background: #201b30;
+  margin-right: auto;
+}
+
+.input-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  background: #090812;
+}
+
+.input-box {
+  display: flex;
+  max-width: 750px;
+  margin: auto;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 25px;
+  border: 1px solid #493568;
+  background: #1b1628;
+  color: white;
+  outline: none;
+}
+
+button {
+  border: none;
+  border-radius: 25px;
+  padding: 0 20px;
+  background: #9860e8;
+  color: white;
+  font-size: 17px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>✦ MY AI</h2>
+  <p>Your personal artificial intelligence</p>
+</header>
+
+<main>
+  <div class="welcome" id="welcome">
+    <h1>Welcome to My AI</h1>
+    <p>Твой персональный искусственный интеллект.</p>
+    <p>Задай любой вопрос!</p>
+  </div>
+
+  <div id="messages"></div>
+</main>
+
+<div class="input-area">
+  <div class="input-box">
+    <input id="question"
+      placeholder="Напиши сообщение..."
+      onkeydown="if(event.key==='Enter')sendMessage()">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("question");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  document.getElementById("welcome").style.display = "none";
+
+  const messages = document.getElementById("messages");
+
+  const user = document.createElement("div");
+  user.className = "message user";
+  user.textContent = text;
+  messages.appendChild(user);
+
+  input.value = "";
+
+  const bot = document.createElement("div");
+  bot.className = "message bot";
+  bot.textContent = "Это демонстрационный режим My AI. Для настоящих ответов необходимо подключить ИИ-модель.";
+  messages.appendChild(bot);
+
+  window.scrollTo(0, document.body.scrollHeight);
+}
+</script>
+
+</body>
+</html>
